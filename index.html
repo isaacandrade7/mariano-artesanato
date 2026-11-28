@@ -1,294 +1,300 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mariano Artesanato | Arte Feita à Mão em Fortaleza</title>
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --cor-primaria: #8B4513;    /* Couro / Terracota */
-      --cor-secundaria: #D2691E;  /* Caramelo artesanal */
-      --cor-fundo: #FAF6F0;       /* Areia / Algodão cru */
-      --cor-texto: #2C221E;       /* Marrom escuro */
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariano Artesanato | Pulseiras, carteiras de couro e cordões feitos à mão em Fortaleza</title>
+<meta name="description" content="Mais de 30 anos de artesanato em Fortaleza-CE. Pulseiras de couro e miçangas, carteiras de couro e cordões feitos à mão. Peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --couro:#3B2314;      /* couro escuro */
+  --terra:#8B4513;      /* couro / terracota (cor do projeto) */
+  --caramelo:#D2691E;   /* caramelo (cor do projeto) */
+  --algodao:#FAF6F0;    /* algodão cru (cor do projeto) */
+  --linha:#E3D6C4;
+  --texto:#2A1A10;
+  --suave:#6B5444;
+  --zap:#1F8A4C;
+  --serif:"Young Serif",Georgia,serif;
+  --sans:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--sans);color:var(--texto);background:var(--algodao);line-height:1.65;font-size:1.0625rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--caramelo);outline-offset:3px}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.6rem}
+p{max-width:62ch}
 
-    body {
-      font-family: 'Open Sans', sans-serif;
-      background-color: var(--cor-fundo);
-      color: var(--cor-texto);
-    }
+/* Pontos de costura: elemento-assinatura do site */
+.costura{border:0;border-top:3px dashed var(--terra);opacity:.45;margin:0}
 
-    h1, h2, h3, .navbar-brand {
-      font-family: 'Merriweather', serif;
-    }
+/* Navegação */
+.topo{position:sticky;top:0;z-index:20;background:var(--couro);color:var(--algodao);border-bottom:3px dashed rgba(250,246,240,.35)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px}
+.marca{font-family:var(--serif);font-size:1.2rem;text-decoration:none}
+.topo nav{display:flex;gap:1.4rem;flex-wrap:wrap}
+.topo nav a{text-decoration:none;font-weight:500;font-size:.95rem;padding:.3rem 0;border-bottom:2px solid transparent}
+.topo nav a:hover{border-color:var(--caramelo)}
 
-    .navbar {
-      background-color: var(--cor-primaria);
-    }
+/* Hero */
+.hero{background:var(--couro);color:var(--algodao);padding:clamp(3rem,9vw,6.5rem) 0 clamp(3.5rem,9vw,6rem);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.4rem);margin-bottom:1.2rem}
+.hero p{font-size:1.15rem;color:#E9DCCB;margin-bottom:2rem}
+.botoes{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn-zap{background:var(--zap);color:#fff}
+.btn-zap:hover{background:#17703d}
+.btn-borda{border-color:rgba(250,246,240,.6);color:var(--algodao)}
+.btn-borda:hover{background:rgba(250,246,240,.12)}
+.btn-escuro{background:var(--couro);color:var(--algodao)}
+.btn-escuro:hover{background:var(--terra)}
 
-    .hero {
-      background: linear-gradient(rgba(44, 34, 30, 0.72), rgba(44, 34, 30, 0.72)),
-                  url('https://placehold.co/1400x600/8B4513/FAF6F0?text=Foto+Capa+Artesanato+Fortaleza') center/cover no-repeat;
-      color: #fff;
-      padding: 100px 0;
-    }
+/* Fio de miçangas no hero: o elemento memorável */
+.fio{position:relative;height:100%;min-height:300px;display:flex;justify-content:center}
+.fio::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:#C9A57C;transform:translateX(-50%)}
+.contas{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:6px}
+.conta{width:var(--t);height:var(--t);border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff9,transparent 38%),var(--c);box-shadow:inset -3px -4px 6px #0004}
+.fio figcaption{position:absolute;right:0;bottom:0;font-size:.85rem;color:#CDB899;max-width:16ch;text-align:right}
 
-    .btn-artesao {
-      background-color: var(--cor-secundaria);
-      color: #fff;
-      border: none;
-      font-weight: 600;
-      transition: 0.3s;
-    }
+/* Seções */
+section{padding:clamp(3rem,8vw,5.5rem) 0}
+.historia .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.historia p+p{margin-top:1rem}
+.numeros{display:grid;gap:0;border:2px dashed var(--terra);border-radius:10px;overflow:hidden;background:#fff}
+.numeros div{padding:1.4rem 1.6rem;border-bottom:2px dashed var(--linha)}
+.numeros div:last-child{border-bottom:0}
+.numeros strong{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;color:var(--terra);line-height:1.1}
+.numeros span{color:var(--suave);font-size:.98rem}
 
-    .btn-artesao:hover {
-      background-color: #A0522D;
-      color: #fff;
-    }
+/* Catálogo: linhas alternadas, cada peça com a sua textura */
+.catalogo{background:#fff}
+.catalogo .intro{margin-bottom:3rem;color:var(--suave)}
+.peca{display:grid;grid-template-columns:260px 1fr;gap:2.2rem;align-items:center;padding:2rem 0;border-top:1px solid var(--linha)}
+.peca:last-of-type{border-bottom:1px solid var(--linha)}
+.amostra{aspect-ratio:1/1;border-radius:12px;position:relative;overflow:hidden}
+.amostra small{position:absolute;left:10px;bottom:8px;background:#000a;color:#fff;font-size:.72rem;padding:2px 8px;border-radius:99px}
+.pulseira{background:#F1E6D6}
+.pulseira::before{content:"";position:absolute;left:-10%;right:-10%;top:36%;height:28%;transform:rotate(-8deg);border-radius:8px;
+  background:repeating-linear-gradient(60deg,#8B4513 0 10px,#5A2E0E 10px 14px,#B5733A 14px 24px,#5A2E0E 24px 28px);box-shadow:0 4px 10px #0004}
+.pulseira::after{content:"";position:absolute;left:-10%;right:-10%;top:36%;height:28%;transform:rotate(-8deg);border-top:3px dashed #F1D9B8;border-bottom:3px dashed #F1D9B8;opacity:.7;margin:5px 0}
+.micanga{background:radial-gradient(circle at 50% 50%,#fff8 0 2px,#0000 3px),#3B2314;background-image:
+  radial-gradient(circle at 30% 30%,#fff7 0 3px,transparent 4px),
+  radial-gradient(circle,#D2691E 0 11px,transparent 12px),
+  radial-gradient(circle,#FAF6F0 0 11px,transparent 12px),
+  radial-gradient(circle,#2E7D6B 0 11px,transparent 12px);
+  background-size:36px 36px,36px 36px,36px 36px,36px 36px;background-position:0 0,0 0,18px 0,0 18px}
+.couro{background:linear-gradient(145deg,#A0572A,#6B3515);box-shadow:inset 0 0 40px #0006}
+.couro::before{content:"";position:absolute;inset:14px;border:3px dashed #F1D9B8;border-radius:8px;opacity:.8}
+.cordao{background:#F1E6D6}
+.cordao svg{position:absolute;inset:8%;width:84%;height:84%}
+.amostra img{width:100%;height:100%;object-fit:cover;display:block}
+.peca h3{font-size:1.6rem;margin-bottom:.5rem}
+.peca p{color:var(--suave);margin-bottom:1.1rem}
+.peca .btn{padding:.65rem 1.2rem;font-size:.95rem}
 
-    .btn-whatsapp {
-      background-color: #25D366;
-      color: #fff;
-      font-weight: 600;
-    }
+/* Trajeto */
+.trajeto{background:var(--couro);color:var(--algodao)}
+.trajeto p{color:#E0D1BC;margin-bottom:2rem}
+.pontos{list-style:none;display:flex;flex-wrap:wrap;gap:.7rem}
+.pontos li{display:inline-flex;align-items:center;gap:.5rem;border:2px dashed #C9A57C;border-radius:99px;padding:.45rem 1.1rem .45rem .8rem;font-weight:500}
+.pontos li::before{content:"";flex:none;width:1.05em;height:1.3em;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath fill='%23E0B04A' d='M12 0C5.4 0 0 5.3 0 11.8 0 20.6 12 32 12 32s12-11.4 12-20.2C24 5.3 18.6 0 12 0z'/%3E%3Ccircle cx='12' cy='11.5' r='4.5' fill='%233B2314'/%3E%3C/svg%3E")}
 
-    .btn-whatsapp:hover {
-      background-color: #1EBE5D;
-      color: #fff;
-    }
+/* Encomendas */
+.encomenda{text-align:center}
+.encomenda p{margin-inline:auto;color:var(--suave);margin-bottom:1.8rem}
+.encomenda .botoes{justify-content:center}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:0 auto 2.5rem;text-align:left;max-width:860px;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;padding:1.2rem 1.3rem;background:#fff;border:2px dashed var(--linha);border-radius:10px;font-size:.98rem}
+.passos li::before{content:counter(p) ". ";font-family:var(--serif);color:var(--terra)}
 
-    .card-peca {
-      border: none;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-      transition: transform 0.25s ease;
-      background-color: #fff;
-    }
+footer{background:#24150C;color:#CDB899;padding:2rem 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 
-    .card-peca:hover {
-      transform: translateY(-5px);
-    }
+.zap-fixo{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 6px 18px #0004}
 
-    .card-peca img {
-      height: 250px;
-      object-fit: cover;
-    }
+/* Entrada do hero: um único movimento */
+@media (prefers-reduced-motion:no-preference){
+  .conta{animation:cai .7s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i)*70ms)}
+  @keyframes cai{from{transform:translateY(-60px);opacity:0}}
+}
 
-    .badge-local {
-      background-color: #EFE5D8;
-      color: var(--cor-primaria);
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 20px;
-      display: inline-block;
-      margin: 4px;
-      font-size: 0.9rem;
-    }
-
-    footer {
-      background-color: var(--cor-texto);
-      color: #E8DFD5;
-    }
-  </style>
+@media (max-width:820px){
+  .hero .wrap,.historia .wrap{grid-template-columns:1fr}
+  .fio{min-height:0;height:90px}
+  .fio::before{top:50%;bottom:auto;left:0;right:0;width:auto;height:2px;transform:none}
+  .contas{flex-direction:row;padding:0;align-items:center;flex-wrap:nowrap;overflow:hidden}
+  .fio figcaption{display:none}
+  .peca{grid-template-columns:1fr}
+  .amostra{max-width:240px}
+  .passos{grid-template-columns:1fr}
+  .topo nav{gap:.9rem}
+  .topo nav a{font-size:.85rem}
+}
+</style>
 </head>
 <body>
 
-  <!-- Navegação -->
-  <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#">Mariano Artesanato</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menuPrincipal">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#historia">História</a></li>
-          <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
-          <li class="nav-item"><a class="nav-link" href="#trajetoria">Onde Passamos</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contato">Encomendas</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio">Mariano Artesanato</a>
+    <nav aria-label="Principal">
+      <a href="#historia">História</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#trajeto">Onde passamos</a>
+      <a href="#encomendas">Encomendas</a>
+    </nav>
+  </div>
+</header>
 
-  <!-- Banner Principal (Hero) -->
-  <header class="hero text-center">
-    <div class="container">
-      <span class="text-uppercase letter-spacing-2 small fw-bold text-warning">Tradição Cearense • Feito à Mão</span>
-      <h1 class="display-4 fw-bold mt-2 mb-3">Mais de 30 anos transformando matéria-prima em arte</h1>
-      <p class="lead mb-4 mx-auto" style="max-width: 700px;">
-        Pulseiras em tecido e miçangas, carteiras em couro legítimo e brincos artesanais criados por Mariano, com a autenticidade das praias e praças de Fortaleza.
-      </p>
-      <div class="d-flex justify-content-center gap-3 flex-wrap">
-        <a href="#catalogo" class="btn btn-artesao btn-lg px-4">Ver Peças</a>
-        <a href="https://wa.me/5585999999999?text=Ol%C3%A1%20Mariano!%20Vi%20seu%20cat%C3%A1logo%20online%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20pe%C3%A7as." target="_blank" class="btn btn-whatsapp btn-lg px-4">
-          <i class="bi bi-whatsapp me-2"></i>Falar no WhatsApp
-        </a>
+<main id="inicio">
+  <section class="hero" style="padding-bottom:clamp(3.5rem,9vw,6rem)">
+    <div class="wrap">
+      <div>
+        <h1>Feito à mão em Fortaleza há mais de 30 anos</h1>
+        <p>Pulseiras de couro e de miçangas, carteiras de couro e cordões criados por Mariano, artesão que vendeu seu trabalho nas praias e praças da cidade.</p>
+        <div class="botoes">
+          <a class="btn btn-zap" data-zap="Olá, Mariano! Vim pelo site e quero ver as peças disponíveis." href="#">Chamar no WhatsApp</a>
+          <a class="btn btn-borda" href="#catalogo">Ver o catálogo</a>
+        </div>
       </div>
+      <figure class="fio" aria-hidden="true">
+        <div class="contas" id="contas"></div>
+        <figcaption>Cada conta é colocada uma a uma.</figcaption>
+      </figure>
     </div>
-  </header>
+  </section>
 
-  <!-- Seção História -->
-  <section id="historia" class="py-5">
-    <div class="container py-3">
-      <div class="row align-items-center g-4">
-        <div class="col-md-5">
-          <img src="https://placehold.co/600x600/D2691E/FAF6F0?text=Foto+do+Artesao+Mariano" alt="Artesão Mariano" class="img-fluid rounded-4 shadow">
-        </div>
-        <div class="col-md-7">
-          <h2 class="fw-bold mb-3" style="color: var(--cor-primaria);">A Arte de Mariano</h2>
-          <p class="fs-5">
-            Há mais de três décadas, <strong>Mariano</strong> dedica suas mãos ao ofício do artesanato tradicional em Fortaleza, Ceará. Cada peça carrega técnica apurada, paciência e identidade cultural nordestina.
-          </p>
-          <p>
-            Trabalhando com couro, tecidos selecionados e miçangas, suas criações atravessam gerações — conquistando moradores e turistas que valorizam o trabalho manual autêntico, durável e cheio de personalidade.
-          </p>
-          <div class="row mt-4 text-center">
-            <div class="col-4">
-              <h3 class="fw-bold mb-0" style="color: var(--cor-secundaria);">+30</h3>
-              <small class="text-muted">Anos de ofício</small>
-            </div>
-            <div class="col-4">
-              <h3 class="fw-bold mb-0" style="color: var(--cor-secundaria);">100%</h3>
-              <small class="text-muted">Feito à mão</small>
-            </div>
-            <div class="col-4">
-              <h3 class="fw-bold mb-0" style="color: var(--cor-secundaria);">Fortaleza</h3>
-              <small class="text-muted">Cultura local</small>
-            </div>
-          </div>
-        </div>
+  <section class="historia" id="historia">
+    <div class="wrap">
+      <div>
+        <h2>Três décadas de ofício nas ruas da cidade</h2>
+        <p>Mariano aprendeu o artesanato com a prática. Durante mais de 30 anos, montou sua banca na Praia do Futuro, na Praia de Iracema e em praças do centro, e foi conhecido por turistas e moradores sem nunca depender de internet.</p>
+        <p>Todo o trabalho continua o mesmo: cada pulseira, carteira e cordão é cortado, trançado e costurado à mão. Este site existe para que mais gente consiga encontrar essas peças com um único link.</p>
+      </div>
+      <div class="numeros">
+        <div><strong>+30 anos</strong><span>de ofício como artesão</span></div>
+        <div><strong>100%</strong><span>feito à mão, peça por peça</span></div>
+        <div><strong>Fortaleza, CE</strong><span>onde cada peça nasce</span></div>
       </div>
     </div>
   </section>
 
-  <!-- Seção Catálogo -->
-  <section id="catalogo" class="py-5 bg-white">
-    <div class="container py-3">
-      <div class="text-center mb-5">
-        <h2 class="fw-bold" style="color: var(--cor-primaria);">Catálogo Artesanal</h2>
-        <p class="text-muted">Peças exclusivas confeccionadas manualmente. Clique para consultar disponibilidade ou encomendar.</p>
-      </div>
+  <hr class="costura">
 
-      <div class="row g-4">
-        <!-- Item 1: Pulseiras de Tecido -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card card-peca h-100">
-            <img src="https://placehold.co/500x400/EFE5D8/8B4513?text=Pulseiras+de+Tecido" class="card-img-top" alt="Pulseiras de Tecido">
-            <div class="card-body d-flex flex-column">
-              <h5 class="card-title fw-bold">Pulseiras em Tecido</h5>
-              <p class="card-text text-muted small flex-grow-1">
-                Trançadas manualmente com fios resistentes e combinações vibrantes que remetem ao litoral cearense.
-              </p>
-              <a href="https://wa.me/5585999999999?text=Ol%C3%A1%20Mariano!%20Tenho%20interesse%20nas%20Pulseiras%20em%20Tecido." target="_blank" class="btn btn-artesao w-100 mt-2">
-                <i class="bi bi-whatsapp me-1"></i> Consultar Modelos
-              </a>
-            </div>
-          </div>
-        </div>
+  <section class="catalogo" id="catalogo">
+    <div class="wrap">
+      <h2>Catálogo</h2>
+      <p class="intro">Escolha uma categoria e fale direto com o Mariano. Cores, tamanhos e valores são combinados pelo WhatsApp.</p>
 
-        <!-- Item 2: Pulseiras de Miçanga -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card card-peca h-100">
-            <img src="https://placehold.co/500x400/EFE5D8/8B4513?text=Pulseiras+de+Micanga" class="card-img-top" alt="Pulseiras de Miçanga">
-            <div class="card-body d-flex flex-column">
-              <h5 class="card-title fw-bold">Pulseiras de Miçangas</h5>
-              <p class="card-text text-muted small flex-grow-1">
-                Trabalho minucioso conta a conta, com padrões geométricos, cores tradicionais e acabamento ajustável.
-              </p>
-              <a href="https://wa.me/5585999999999?text=Ol%C3%A1%20Mariano!%20Tenho%20interesse%20nas%20Pulseiras%20de%20Mi%C3%A7angas." target="_blank" class="btn btn-artesao w-100 mt-2">
-                <i class="bi bi-whatsapp me-1"></i> Consultar Modelos
-              </a>
-            </div>
-          </div>
+      <article class="peca">
+        <div class="amostra"><img src="pulseira-couro.jpg" alt="Pulseira de couro feita à mão pelo Mariano" loading="lazy"></div>
+        <div>
+          <h3>Pulseiras em couro</h3>
+          <p>Feitas em couro, com acabamento manual e ajuste ao pulso. Resistentes e confortáveis para usar todos os dias.</p>
+          <a class="btn btn-escuro" data-zap="Olá, Mariano! Quero saber sobre as pulseiras em couro." href="#">Perguntar sobre pulseiras em couro</a>
         </div>
+      </article>
 
-        <!-- Item 3: Carteiras de Couro -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card card-peca h-100">
-            <img src="https://placehold.co/500x400/EFE5D8/8B4513?text=Carteiras+de+Couro" class="card-img-top" alt="Carteiras de Couro">
-            <div class="card-body d-flex flex-column">
-              <h5 class="card-title fw-bold">Carteiras de Couro</h5>
-              <p class="card-text text-muted small flex-grow-1">
-                Corte e costura artesanal em couro de alta durabilidade. Modelos compactos e tradicionais para o dia a dia.
-              </p>
-              <a href="https://wa.me/5585999999999?text=Ol%C3%A1%20Mariano!%20Tenho%20interesse%20nas%20Carteiras%20de%20Couro." target="_blank" class="btn btn-artesao w-100 mt-2">
-                <i class="bi bi-whatsapp me-1"></i> Consultar Modelos
-              </a>
-            </div>
-          </div>
+      <article class="peca">
+        <div class="amostra"><img src="pulseira-micangas.jpg" alt="Pulseira de miçangas feita à mão pelo Mariano" loading="lazy"></div>
+        <div>
+          <h3>Pulseiras de miçangas</h3>
+          <p>Miçangas enfiadas uma a uma, em combinações de cores para cada gosto. Dá para pedir um padrão sob medida.</p>
+          <a class="btn btn-escuro" data-zap="Olá, Mariano! Quero saber sobre as pulseiras de miçangas." href="#">Perguntar sobre pulseiras de miçangas</a>
         </div>
+      </article>
 
-        <!-- Item 4: Brincos Artesanais -->
-        <div class="col-md-6 col-lg-3">
-          <div class="card card-peca h-100">
-            <img src="https://placehold.co/500x400/EFE5D8/8B4513?text=Brincos+Artesanais" class="card-img-top" alt="Brincos Artesanais">
-            <div class="card-body d-flex flex-column">
-              <h5 class="card-title fw-bold">Brincos Artesanais</h5>
-              <p class="card-text text-muted small flex-grow-1">
-                Peças leves e exclusivas produzidas com materiais naturais, miçangas e detalhes feitos à mão.
-              </p>
-              <a href="https://wa.me/5585985032615?text=Ol%C3%A1%20Mariano!%20Tenho%20interesse%20nos%20artesanatos.%20" target="_blank" class="btn btn-artesao w-100 mt-2">
-                <i class="bi bi-whatsapp me-1"></i> Consultar Modelos
-              </a>
-            </div>
-          </div>
+      <article class="peca">
+        <div class="amostra"><img src="carteira.jpg" alt="Carteira de couro costurada à mão pelo Mariano" loading="lazy"></div>
+        <div>
+          <h3>Carteiras de couro</h3>
+          <p>Couro cortado e costurado à mão, com acabamento que dura anos e fica mais bonito com o uso.</p>
+          <a class="btn btn-escuro" data-zap="Olá, Mariano! Quero saber sobre as carteiras de couro." href="#">Perguntar sobre carteiras de couro</a>
         </div>
-      </div>
+      </article>
+
+      <article class="peca">
+        <div class="amostra"><img src="cordao.jpg" alt="Cordão artesanal feito pelo Mariano" loading="lazy"></div>
+        <div>
+          <h3>Cordões artesanais</h3>
+          <p>Cordões feitos à mão, com pingentes e cores variados, para quem gosta de peças únicas.</p>
+          <a class="btn btn-escuro" data-zap="Olá, Mariano! Quero saber sobre os cordões artesanais." href="#">Perguntar sobre cordões</a>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- Seção Trajetória em Fortaleza -->
-  <section id="trajetoria" class="py-5">
-    <div class="container text-center py-3">
-      <h2 class="fw-bold mb-3" style="color: var(--cor-primaria);">Presença Cultural em Fortaleza</h2>
-      <p class="text-muted mx-auto mb-4" style="max-width: 680px;">
-        Ao longo de mais de 30 anos de história, o trabalho de Mariano marcou presença em alguns dos principais pontos turísticos, culturais e históricos da capital cearense:
-      </p>
-      <div class="mx-auto" style="max-width: 800px;">
-        <span class="badge-local"><i class="bi bi-geo-alt-fill me-1"></i>Praia do Futuro</span>
-        <span class="badge-local"><i class="bi bi-geo-alt-fill me-1"></i>Avenida Beira-Mar</span>
-        <span class="badge-local"><i class="bi bi-geo-alt-fill me-1"></i>Praia da Abreulândia</span>
-        <span class="badge-local"><i class="bi bi-geo-alt-fill me-1"></i>Praia da Sabiaguaba</span>
-        <span class="badge-local"><i class="bi bi-geo-alt-fill me-1"></i>Praça do Ferreira (Centro)</span>
-        <span class="badge-local"><i class="bi bi-geo-alt-fill me-1"></i>Praça José de Alencar (Centro)</span>
-        <span class="badge-local"><i class="bi bi-geo-alt-fill me-1"></i>Praça da Matriz (Messejana)</span>
+  <section class="trajeto" id="trajeto">
+    <div class="wrap">
+      <h2>Onde o trabalho do Mariano passou</h2>
+      <p>Esses são os pontos de Fortaleza onde ele vendeu suas peças ao longo dos anos.</p>
+      <ul class="pontos">
+        <li>Praia do Futuro</li>
+        <li>Praia de Iracema</li>
+        <li>Praia de Abreulândia</li>
+        <li>Praia de Sabiaguaba</li>
+        <li>Praça do Ferreira</li>
+        <li>Praça José de Alencar</li>
+        <li>Matriz de Messejana</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="encomenda" id="encomendas">
+    <div class="wrap">
+      <h2>Como fazer sua encomenda</h2>
+      <p>É simples e sem cadastro. Tudo acontece em uma conversa.</p>
+      <ol class="passos">
+        <li>Toque no botão e envie uma mensagem pelo WhatsApp.</li>
+        <li>Conte qual peça, cor e tamanho você quer.</li>
+        <li>Combine valor, prazo e forma de entrega com o Mariano.</li>
+      </ol>
+      <div class="botoes">
+        <a class="btn btn-zap" data-zap="Olá, Mariano! Quero fazer uma encomenda." href="#">Fazer encomenda no WhatsApp</a>
       </div>
     </div>
   </section>
+</main>
 
-  <!-- Seção Contato / Chamada Final -->
-  <section id="contato" class="py-5 bg-white border-top">
-    <div class="container text-center py-3">
-      <h2 class="fw-bold mb-3" style="color: var(--cor-primaria);">Encomende ou Tire Dúvidas</h2>
-      <p class="mb-4 mx-auto" style="max-width: 600px;">
-        Quer ver fotos das peças disponíveis hoje ou encomendar um modelo personalizado? Entre em contato diretamente pelo WhatsApp.
-      </p>
-      <a href="https://wa.me/5585999999999?text=Ol%C3%A1%20Mariano!%20Gostaria%20de%20ver%20as%20pe%C3%A7as%20dispon%C3%ADveis." target="_blank" class="btn btn-whatsapp btn-lg px-5 py-3 shadow-sm">
-        <i class="bi bi-whatsapp me-2"></i>Iniciar Conversa no WhatsApp
-      </a>
-    </div>
-  </section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mariano Artesanato · Fortaleza, CE</span>
+    <span>Projeto de Extensão I · CST em Desenvolvimento Web · Anhanguera · Isaac Andrade</span>
+  </div>
+</footer>
 
-  <!-- Rodapé -->
-  <footer class="py-4 text-center small">
-    <div class="container">
-      <p class="mb-1 fw-bold">Mariano Artesanato — Fortaleza, Ceará</p>
-      <p class="mb-0 text-secondary">
-        Projeto de Extensão Universitária (CST em Desenvolvimento Web — Programa de Ação e Difusão Cultural)
-      </p>
-    </div>
-  </footer>
+<a class="btn btn-zap zap-fixo" data-zap="Olá, Mariano! Vim pelo site." href="#" aria-label="Falar com o Mariano no WhatsApp">WhatsApp</a>
 
-  <!-- Bootstrap 5 JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Número do Mariano com DDI (55) + DDD (85), só dígitos
+var NUMERO = "5585985032615";
+
+document.querySelectorAll("[data-zap]").forEach(function (a) {
+  a.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(a.dataset.zap);
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+
+// Fio de miçangas do hero
+(function () {
+  var cores = ["#D2691E", "#FAF6F0", "#2E7D6B", "#8B4513", "#E0B04A", "#B23A2E"];
+  var box = document.getElementById("contas");
+  var qtd = window.innerWidth < 820 ? 14 : 12;
+  for (var i = 0; i < qtd; i++) {
+    var c = document.createElement("span");
+    c.className = "conta";
+    var t = 26 + ((i * 7) % 4) * 6;
+    c.style.cssText = "--t:" + t + "px;--c:" + cores[i % cores.length] + ";--i:" + i;
+    box.appendChild(c);
+  }
+})();
+</script>
 </body>
 </html>
